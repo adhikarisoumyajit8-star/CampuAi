@@ -1,4 +1,4 @@
-import { getDb } from "../database/mongodb.mjs";
+import { getDb } from "../database/postgres.mjs";
 
 import {
   send,
@@ -49,11 +49,6 @@ export async function handleProfile(req, res) {
         avatar_url,
       } = await parseBody(req);
 
-      console.log("PATCH BODY:", {
-  full_name,
-  phone,
-});
-
       const profile = {
         ...user.profile,
 
@@ -73,10 +68,9 @@ export async function handleProfile(req, res) {
           null,
       };
 
-     const result =
-  await database
-    .collection("users")
-    .updateOne(
+      await database
+        .collection("users")
+        .updateOne(
       {
         id: user.id,
       },
@@ -87,12 +81,7 @@ export async function handleProfile(req, res) {
             new Date().toISOString(),
         },
       }
-    );
-
-console.log(
-  "UPDATE RESULT:",
-  result
-);
+        );
 
       const updatedUser =
         await database

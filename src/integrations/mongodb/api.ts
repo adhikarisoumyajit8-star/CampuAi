@@ -274,6 +274,7 @@
 import type {
   AppRole,
   CollectionName,
+  RegistrationRequest,
   Session,
   Tables,
 } from "./types";
@@ -283,8 +284,9 @@ import {
   DEMO_USERS,
 } from "./demoData";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "/api";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || "/api"
+).replace(/\/+$/, "");
 
 const TOKEN_KEY =
   "campus_ai_auth_token";
@@ -321,6 +323,14 @@ function getToken() {
   return localStorage.getItem(
     TOKEN_KEY
   );
+}
+
+export function getAccessToken() {
+  return getToken();
+}
+
+export function apiUrl(path: string) {
+  return `${API_BASE_URL}/${path.replace(/^\/+/, "")}`;
 }
 
 function setToken(token: string) {
@@ -1124,7 +1134,7 @@ export const dbApi = {
       data,
     } =
       await request<{
-        data: any[];
+        data: RegistrationRequest[];
       }>(
         "/registration-requests"
       );

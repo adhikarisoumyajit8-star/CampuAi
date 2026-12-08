@@ -1765,7 +1765,7 @@ export default function LoginForm({
 
                   <p className="text-center text-xs leading-5 text-white/40">
                     Demo accounts use sample CampusIQ
-                    data and do not affect real users.
+                    data in read-only mode; changes are disabled.
                   </p>
 
                 </div>

@@ -121,12 +121,15 @@ export interface Attendance {
 export interface Complaint {
   id: string;
   user_id: string;
+  creator_role?: AppRole;
   title: string;
   description: string;
   category: "academic" | "infrastructure" | "hostel" | "faculty" | "general";
   status: "pending" | "in_progress" | "resolved" | "rejected";
   priority: "low" | "medium" | "high" | "urgent";
   response: string | null;
+  resolved_by?: string | null;
+  resolved_at?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -146,13 +149,20 @@ export interface Event {
   id: string;
   title: string;
   description: string | null;
+  department_id?: string | null;
+  venue?: string;
   event_date: string;
+  start_time?: string;
+  end_time?: string;
   location: string | null;
   category: "academic" | "cultural" | "sports" | "workshop" | "seminar" | "general";
   organizer: string | null;
   max_participants: number | null;
+  status?: "Upcoming" | "Ongoing" | "Completed" | "Cancelled";
+  is_featured?: boolean;
   created_by: string | null;
   created_at: string;
+  updated_at?: string;
 }
 
 export interface ChatbotLog {

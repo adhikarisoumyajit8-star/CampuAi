@@ -25,6 +25,10 @@ import {
 } from "@/components/ui/card";
 
 import { dbApi } from "@/integrations/mongodb/api";
+import type {
+  Attendance,
+  Student,
+} from "@/integrations/mongodb/types";
 
 import { toast } from "sonner";
 
@@ -32,7 +36,12 @@ const AttendanceAnalytics = () => {
   const [
     attendance,
     setAttendance,
-  ] = useState<any[]>([]);
+  ] = useState<Attendance[]>([]);
+
+  const [
+    students,
+    setStudents,
+  ] = useState<Student[]>([]);
 
   const [
     loading,
@@ -45,24 +54,21 @@ const AttendanceAnalytics = () => {
   const fetchAttendance =
     async () => {
       try {
-        const response =
-          await dbApi.list(
-            "attendance"
-          );
+        const [
+          attendanceRecords,
+          studentRecords,
+        ] = await Promise.all([
+          dbApi.list("attendance"),
+          dbApi.list("students"),
+        ]);
 
-        console.log(
-          "Attendance Response:",
-          response
-        );
-
-        setAttendance(
-          response?.data || []
-        );
-      } catch (error: any) {
+        setAttendance(attendanceRecords);
+        setStudents(studentRecords);
+      } catch (error) {
         console.error(error);
 
         toast.error(
-          error?.message ||
+          (error instanceof Error && error.message) ||
             "Unable to load analytics."
         );
       } finally {
@@ -148,6 +154,20 @@ const AttendanceAnalytics = () => {
     Record<string, number> =
     {};
 
+  const studentNamesById =
+    new Map<string, string>();
+
+  students.forEach((student) => {
+    studentNamesById.set(
+      student.id,
+      student.full_name
+    );
+    studentNamesById.set(
+      student.student_id,
+      student.full_name
+    );
+  });
+
   safeAttendance.forEach(
     (a) => {
       if (
@@ -155,7 +175,9 @@ const AttendanceAnalytics = () => {
         "present"
       ) {
         const studentName =
-          a?.student_name ||
+          studentNamesById.get(
+            a.student_id
+          ) ||
           "Unknown";
 
         studentMap[

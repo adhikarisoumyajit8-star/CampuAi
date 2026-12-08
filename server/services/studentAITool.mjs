@@ -1,31 +1,24 @@
-import { getDb } from "../database/mongodb.mjs";
+import { getDb } from "../database/postgres.mjs";
 
-export async function getStudentContext() {
+export async function getStudentContext(user) {
   const db = await getDb();
+  const isStudent = (user.roles || []).includes("student");
 
-  // Fetch students
   const students = await db
     .collection("students")
-    .find({})
+    .find(isStudent ? { id: user.id } : {})
     .toArray();
 
-  // Fetch departments
   const departments = await db
     .collection("departments")
     .find({})
     .toArray();
 
-  // Create Department ID -> Name map
   const departmentMap = new Map(
     departments.map((department) => [
       department.id,
       department.name,
     ])
-  );
-
-  console.log(
-    "Students Found:",
-    students.length
   );
 
   if (students.length === 0) {

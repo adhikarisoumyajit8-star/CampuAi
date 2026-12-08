@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { getDb } from "../database/mongodb.mjs";
+import { getDb } from "../database/postgres.mjs";
 
 import {
   send,
@@ -200,6 +200,17 @@ export async function handleAuth(req, res, pathParts) {
     const user = await users.findOne({
       email: String(email || "").toLowerCase(),
     });
+
+    if (
+      process.env.NODE_ENV === "production" &&
+      user?.email?.endsWith("@campusiq.demo")
+    ) {
+      return sendError(
+        res,
+        401,
+        "Invalid email or password."
+      );
+    }
     
 
     if (

@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
 
 import { useEvents } from "./hooks/useEvents";
 
@@ -25,6 +26,9 @@ import EventDetails from "./components/EventDetails";
 import DeleteEventDialog from "./components/DeleteEventDialog";
 
 export default function Events() {
+  const { hasRole } = useAuth();
+  const canManageEvents =
+    hasRole("admin") || hasRole("faculty");
 
   /* =========================================
       DATA
@@ -164,10 +168,12 @@ export default function Events() {
 
           </div>
 
-          <Button onClick={handleCreate}>
-            <Plus className="mr-2 h-4 w-4" />
-            Add Event
-          </Button>
+          {canManageEvents && (
+            <Button onClick={handleCreate}>
+              <Plus className="mr-2 h-4 w-4" />
+              Add Event
+            </Button>
+          )}
 
         </div>
 
@@ -196,6 +202,7 @@ export default function Events() {
 
             <EventTable
               events={filteredEvents}
+              canManage={canManageEvents}
               onView={handleView}
               onEdit={handleEdit}
               onDelete={handleDelete}

@@ -8,11 +8,12 @@ import {
 import {
   Badge
 } from "@/components/ui/badge";
+import { apiUrl } from "@/integrations/mongodb/api";
 
 interface DatabaseInfo {
   database: string;
   connected: boolean;
-  collections: number;
+  storage: string;
 }
 
 export default function DatabaseSettings() {
@@ -20,29 +21,31 @@ export default function DatabaseSettings() {
     useState<DatabaseInfo>({
       database: "",
       connected: false,
-      collections: 0,
+      storage: "",
     });
 
   useEffect(() => {
     async function loadDatabase() {
       try {
-        const response = await fetch(
-          "/api/analytics"
-        );
+        const response = await fetch(apiUrl("/health"));
+
+        if (!response.ok) {
+          throw new Error("Database health check failed.");
+        }
 
         const data = await response.json();
 
         setInfo({
-          database: "campus_ai_management",
-          connected: true,
-          collections: 8,
+          database: data.database,
+          connected: data.ok && data.database === "PostgreSQL",
+          storage: data.storage,
         });
 
       } catch {
         setInfo({
           database: "Unavailable",
           connected: false,
-          collections: 0,
+          storage: "",
         });
       }
     }
@@ -85,10 +88,10 @@ export default function DatabaseSettings() {
 
         <div className="flex items-center justify-between">
 
-          <span>Collections</span>
+          <span>Storage</span>
 
           <Badge>
-            {info.collections}
+            {info.storage || "Unavailable"}
           </Badge>
 
         </div>

@@ -1,3 +1,5 @@
+import { apiUrl } from "@/integrations/mongodb/api";
+
 export interface AnalyticsData {
   overview: {
     students: number;
@@ -17,7 +19,7 @@ export interface AnalyticsData {
 }
 
 export async function getAnalytics() {
-  const response = await fetch("/api/analytics");
+  const response = await fetch(apiUrl("/analytics"));
 
   if (!response.ok) {
     throw new Error("Failed to fetch analytics.");

@@ -1,16 +1,17 @@
-import { getDb } from "../database/mongodb.mjs";
+import { getDb } from "../database/postgres.mjs";
 
-export async function getAttendanceContext() {
+export async function getAttendanceContext(user) {
   const db = await getDb();
+  const isStudent = (user.roles || []).includes("student");
 
   const attendance = await db
     .collection("attendance")
-    .find({})
+    .find(isStudent ? { student_id: user.id } : {})
     .toArray();
 
   const students = await db
     .collection("students")
-    .find({})
+    .find(isStudent ? { id: user.id } : {})
     .toArray();
 
   if (attendance.length === 0) {

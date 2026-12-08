@@ -6,6 +6,11 @@ import {
   toast,
 } from "sonner";
 
+import {
+  apiUrl,
+  getAccessToken,
+} from "@/integrations/mongodb/api";
+
 const FileUpload = () => {
   const [
     file,
@@ -50,11 +55,19 @@ const FileUpload = () => {
           file
         );
 
+        const token = getAccessToken();
+        const headers = new Headers();
+
+        if (token) {
+          headers.set("Authorization", `Bearer ${token}`);
+        }
+
         const response =
           await fetch(
-            "http://127.0.0.1:4000/api/upload",
+            apiUrl("/upload"),
             {
               method: "POST",
+              headers,
               body: formData,
             }
           );
@@ -77,10 +90,12 @@ const FileUpload = () => {
           "File uploaded successfully."
         );
 
-      } catch (error: any) {
+      } catch (error) {
 
         toast.error(
-          error.message
+          error instanceof Error
+            ? error.message
+            : "Upload failed."
         );
 
       } finally {

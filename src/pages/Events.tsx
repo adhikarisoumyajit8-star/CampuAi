@@ -12,19 +12,39 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Plus, MapPin, Clock } from "lucide-react";
+import type { Event as CampusEvent } from "@/integrations/mongodb/types";
+
+const EVENT_CATEGORIES = [
+  "academic",
+  "cultural",
+  "sports",
+  "workshop",
+  "seminar",
+  "general",
+] as const satisfies readonly CampusEvent["category"][];
+
+type EventCategory = (typeof EVENT_CATEGORIES)[number];
 
 const Events = () => {
   const { user, hasRole } = useAuth();
   const canManageEvents = hasRole("admin") || hasRole("faculty");
-  const [events, setEvents] = useState<any[]>([]);
+  const [events, setEvents] = useState<CampusEvent[]>([]);
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ title: "", description: "", event_date: "", location: "", category: "general", organizer: "", max_participants: "" });
+  const [form, setForm] = useState<{
+    title: string;
+    description: string;
+    event_date: string;
+    location: string;
+    category: EventCategory;
+    organizer: string;
+    max_participants: string;
+  }>({ title: "", description: "", event_date: "", location: "", category: "general", organizer: "", max_participants: "" });
 
   const fetchData = async () => {
     try {
       setEvents(await dbApi.list("events", { sort: "event_date:asc" }));
-    } catch (error: any) {
-      toast.error(error.message || "Unable to load events.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Unable to load events.");
     }
   };
 
@@ -45,8 +65,8 @@ const Events = () => {
       toast.success("Event created!");
       setOpen(false);
       fetchData();
-    } catch (error: any) {
-      toast.error(error.message || "Unable to create event.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Unable to create event.");
     }
   };
 
@@ -75,10 +95,13 @@ const Events = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label>Category</Label>
-                      <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v })}>
+                      <Select value={form.category} onValueChange={(v) => {
+                        const category = EVENT_CATEGORIES.find((candidate) => candidate === v);
+                        if (category) setForm({ ...form, category });
+                      }}>
                         <SelectTrigger><SelectValue /></SelectTrigger>
                         <SelectContent>
-                          {["academic", "cultural", "sports", "workshop", "seminar", "general"].map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                          {EVENT_CATEGORIES.map((category) => <SelectItem key={category} value={category}>{category}</SelectItem>)}
                         </SelectContent>
                       </Select>
                     </div>

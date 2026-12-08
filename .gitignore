@@ -2,7 +2,6 @@
 .env
 .env.*
 !.env.example
-!.env.production
 
 # Dependencies
 node_modules/
@@ -14,6 +13,7 @@ dist-ssr/
 # IDE
 .vscode/
 .idea/
+.vercel/
 
 # Logs
 *.log

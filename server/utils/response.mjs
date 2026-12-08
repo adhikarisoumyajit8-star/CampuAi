@@ -1,12 +1,26 @@
+import { CLIENT_ORIGINS } from "../config/env.mjs";
+
+export function applyCors(req, res) {
+  const origin = req.headers.origin;
+
+  if (origin && CLIENT_ORIGINS.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
+
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "Content-Type, Authorization"
+  );
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET, POST, PATCH, PUT, DELETE, OPTIONS"
+  );
+}
+
 export function send(res, status, body = null) {
   res.writeHead(status, {
     "Content-Type": "application/json",
-    "Access-Control-Allow-Origin":
-      process.env.CLIENT_ORIGIN || "*",
-    "Access-Control-Allow-Headers":
-      "Content-Type, Authorization",
-    "Access-Control-Allow-Methods":
-      "GET, POST, PATCH, PUT, DELETE, OPTIONS",
   });
 
   res.end(

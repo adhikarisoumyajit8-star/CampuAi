@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import {
@@ -26,39 +27,25 @@ import type {
 /* =========================================
    PAGES
 ========================================= */
-import Auth from "./pages/Auth";
-
-import Dashboard from "./pages/Dashboard";
-
-import Students from "./pages/Students";
-
-import Faculty from "./pages/Faculty";
-
-import Courses from "./pages/Courses";
-
-import Complaints from "./pages/Complaints";
-
-import Notices from "./pages/Notices";
-
-import Events from "./pages/Events/index";
-
-
-
-import Analytics from "./pages/Analytics";
-
-
-
-import Attendance from "./pages/Attendance";
-
-import AttendanceAnalytics from "./pages/AttendanceAnalytics";
-
-import FileUploadPage from "./pages/FileUploadPage";
-
-import Settings from "./pages/Settings";
-
-import ApprovalRequests from "./pages/RegistrationRequests";
-
-import NotFound from "./pages/NotFound";
+const Auth = lazy(() => import("./pages/Auth"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Students = lazy(() => import("./pages/Students"));
+const Faculty = lazy(() => import("./pages/Faculty"));
+const Courses = lazy(() => import("./pages/Courses"));
+const Complaints = lazy(() => import("./pages/Complaints"));
+const Notices = lazy(() => import("./pages/Notices"));
+const Events = lazy(() => import("./pages/Events/index"));
+const Analytics = lazy(() => import("./pages/Analytics"));
+const Attendance = lazy(() => import("./pages/Attendance"));
+const AttendanceAnalytics = lazy(
+  () => import("./pages/AttendanceAnalytics")
+);
+const FileUploadPage = lazy(() => import("./pages/FileUploadPage"));
+const Settings = lazy(() => import("./pages/Settings"));
+const ApprovalRequests = lazy(
+  () => import("./pages/RegistrationRequests")
+);
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 /* =========================================
    QUERY CLIENT
@@ -188,6 +175,16 @@ const App = () => (
 
       <BrowserRouter>
         <AuthProvider>
+          <Suspense
+            fallback={
+              <div
+                role="status"
+                className="min-h-screen flex items-center justify-center bg-background"
+              >
+                Loading page...
+              </div>
+            }
+          >
           <Routes>
             {/* =========================================
                 AUTH
@@ -432,6 +429,7 @@ const App = () => (
               element={<NotFound />}
             />
           </Routes>
+          </Suspense>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

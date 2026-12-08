@@ -1,4 +1,4 @@
-import { getDb } from "../database/mongodb.mjs";
+import { getDb } from "../database/postgres.mjs";
 
 import crypto from "node:crypto";
 
@@ -62,11 +62,6 @@ export async function handleCollection(
   }
 
   const user = await getAuthUser(req);
-
-  console.log(
-    "Authenticated user:",
-    user
-  );
 
   const isPublicDepartments =
     req.method === "GET" &&

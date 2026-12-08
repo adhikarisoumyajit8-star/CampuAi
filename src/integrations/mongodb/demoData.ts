@@ -20,7 +20,14 @@ import type {
  * No real university/student data is used here.
  */
 
-const DEMO_DATE = "2026-09-01T10:00:00.000Z";
+function demoDateOffset(days: number, hour = 10) {
+  const date = new Date();
+  date.setUTCHours(hour, 0, 0, 0);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString();
+}
+
+const DEMO_DATE = demoDateOffset(0);
 
 export const DEMO_USERS: AppUser[] = [
   {
@@ -786,6 +793,9 @@ export const DEMO_COMPLAINTS: Complaint[] = [
     user_id:
       "demo-user-student-001",
 
+    creator_role:
+      "student",
+
     title:
       "Library Wi-Fi connectivity issue",
 
@@ -805,10 +815,10 @@ export const DEMO_COMPLAINTS: Complaint[] = [
       "The technical team has been notified and is checking the access point.",
 
     created_at:
-      "2026-08-28T09:30:00.000Z",
+      demoDateOffset(-2, 9),
 
     updated_at:
-      "2026-08-29T11:00:00.000Z",
+      demoDateOffset(-1, 11),
   },
 
   {
@@ -817,6 +827,9 @@ export const DEMO_COMPLAINTS: Complaint[] = [
 
     user_id:
       "demo-student-002",
+
+    creator_role:
+      "student",
 
     title:
       "Assignment submission clarification",
@@ -837,10 +850,10 @@ export const DEMO_COMPLAINTS: Complaint[] = [
       "The submission deadline is available in the course notice.",
 
     created_at:
-      "2026-08-25T08:30:00.000Z",
+      demoDateOffset(-5, 8),
 
     updated_at:
-      "2026-08-26T10:00:00.000Z",
+      demoDateOffset(-4),
   },
 
   {
@@ -849,6 +862,9 @@ export const DEMO_COMPLAINTS: Complaint[] = [
 
     user_id:
       "demo-student-003",
+
+    creator_role:
+      "student",
 
     title:
       "Classroom projector issue",
@@ -869,10 +885,10 @@ export const DEMO_COMPLAINTS: Complaint[] = [
       null,
 
     created_at:
-      "2026-09-01T07:45:00.000Z",
+      demoDateOffset(-7, 7),
 
     updated_at:
-      "2026-09-01T07:45:00.000Z",
+      demoDateOffset(-7, 7),
   },
 ];
 
@@ -901,10 +917,10 @@ export const DEMO_NOTICES: Notice[] = [
       true,
 
     expires_at:
-      "2026-10-15T23:59:59.000Z",
+      demoDateOffset(30, 23),
 
     created_at:
-      "2026-09-01T09:00:00.000Z",
+      demoDateOffset(-1, 9),
   },
 
   {
@@ -927,10 +943,10 @@ export const DEMO_NOTICES: Notice[] = [
       true,
 
     expires_at:
-      "2026-10-10T23:59:59.000Z",
+      demoDateOffset(24, 23),
 
     created_at:
-      "2026-08-30T10:00:00.000Z",
+      demoDateOffset(-3),
   },
 
   {
@@ -956,7 +972,7 @@ export const DEMO_NOTICES: Notice[] = [
       null,
 
     created_at:
-      "2026-08-28T12:00:00.000Z",
+      demoDateOffset(-6, 12),
   },
 ];
 
@@ -975,8 +991,20 @@ export const DEMO_EVENTS: Event[] = [
     description:
       "A demonstration seminar covering artificial intelligence, emerging technologies and industry trends.",
 
+    department_id:
+      null,
+
+    venue:
+      "Main Auditorium",
+
     event_date:
-      "2026-09-25T10:00:00.000Z",
+      demoDateOffset(7),
+
+    start_time:
+      "10:00",
+
+    end_time:
+      "12:00",
 
     location:
       "Main Auditorium",
@@ -990,10 +1018,19 @@ export const DEMO_EVENTS: Event[] = [
     max_participants:
       150,
 
+    status:
+      "Upcoming",
+
+    is_featured:
+      true,
+
     created_by:
       "demo-user-admin-001",
 
     created_at:
+      DEMO_DATE,
+
+    updated_at:
       DEMO_DATE,
   },
 
@@ -1007,8 +1044,20 @@ export const DEMO_EVENTS: Event[] = [
     description:
       "A practical coding workshop for students interested in competitive programming and software development.",
 
+    department_id:
+      null,
+
+    venue:
+      "Computer Lab 2",
+
     event_date:
-      "2026-09-28T11:00:00.000Z",
+      demoDateOffset(14, 11),
+
+    start_time:
+      "11:00",
+
+    end_time:
+      "13:00",
 
     location:
       "Computer Lab 2",
@@ -1022,10 +1071,19 @@ export const DEMO_EVENTS: Event[] = [
     max_participants:
       80,
 
+    status:
+      "Upcoming",
+
+    is_featured:
+      false,
+
     created_by:
       "demo-user-faculty-001",
 
     created_at:
+      DEMO_DATE,
+
+    updated_at:
       DEMO_DATE,
   },
 
@@ -1039,8 +1097,20 @@ export const DEMO_EVENTS: Event[] = [
     description:
       "Annual inter-department sports activities for students.",
 
+    department_id:
+      null,
+
+    venue:
+      "University Sports Ground",
+
     event_date:
-      "2026-10-03T09:00:00.000Z",
+      demoDateOffset(30, 9),
+
+    start_time:
+      "09:00",
+
+    end_time:
+      "17:00",
 
     location:
       "University Sports Ground",
@@ -1054,10 +1124,19 @@ export const DEMO_EVENTS: Event[] = [
     max_participants:
       200,
 
+    status:
+      "Upcoming",
+
+    is_featured:
+      true,
+
     created_by:
       "demo-user-admin-001",
 
     created_at:
+      DEMO_DATE,
+
+    updated_at:
       DEMO_DATE,
   },
 ];

@@ -55,7 +55,7 @@ export interface Complaint {
 
   user_id: string;
 
-  creator_role: ComplaintCreatorRole;
+  creator_role?: ComplaintCreatorRole;
 
 
   /* -----------------------------------------
@@ -89,9 +89,9 @@ export interface Complaint {
      RESOLUTION
   ----------------------------------------- */
 
-  resolved_by: string | null;
+  resolved_by?: string | null;
 
-  resolved_at: string | null;
+  resolved_at?: string | null;
 
 
   /* -----------------------------------------

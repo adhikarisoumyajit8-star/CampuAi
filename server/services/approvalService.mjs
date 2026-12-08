@@ -1,4 +1,4 @@
-import { getDb } from "../database/mongodb.mjs";
+import { getDb } from "../database/postgres.mjs";
 
 /* =========================================
    GET PENDING REQUESTS

@@ -21,6 +21,7 @@ import StatusBadge from "./StatusBadge";
 
 interface EventTableProps {
   events: Event[];
+  canManage: boolean;
 
   onView: (event: Event) => void;
 
@@ -31,6 +32,7 @@ interface EventTableProps {
 
 export default function EventTable({
   events,
+  canManage,
   onView,
   onEdit,
   onDelete,
@@ -182,25 +184,29 @@ export default function EventTable({
                       <Eye className="h-4 w-4" />
                     </Button>
 
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() =>
-                        onEdit(event)
-                      }
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </Button>
+                    {canManage && (
+                      <>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() =>
+                            onEdit(event)
+                          }
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
 
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() =>
-                        onDelete(event)
-                      }
-                    >
-                      <Trash2 className="h-4 w-4 text-red-500" />
-                    </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() =>
+                            onDelete(event)
+                          }
+                        >
+                          <Trash2 className="h-4 w-4 text-red-500" />
+                        </Button>
+                      </>
+                    )}
 
                   </div>
 

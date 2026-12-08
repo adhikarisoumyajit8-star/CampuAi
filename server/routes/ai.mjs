@@ -8,13 +8,12 @@ import { detectIntent } from "../utils/aiIntent.mjs";
 import { getStudentContext } from "../services/studentAITool.mjs";
 import { getFacultyContext } from "../services/facultyAITool.mjs";
 import { getAttendanceContext } from "../services/attendanceAITool.mjs";
+import { getAuthUser } from "../middleware/authMiddleware.mjs";
 
 const GROQ_API_URL =
   "https://api.groq.com/openai/v1/chat/completions";
 
 export async function handleAI(req, res) {
-  console.log("\n========== AI REQUEST ==========");
-
   if (req.method !== "POST") {
     return sendError(
       res,
@@ -24,6 +23,20 @@ export async function handleAI(req, res) {
   }
 
   try {
+    const user = await getAuthUser(req);
+
+    if (!user) {
+      return sendError(res, 401, "Authentication required.");
+    }
+
+    if (!process.env.GROQ_API_KEY) {
+      return sendError(
+        res,
+        503,
+        "AI is not configured for this service."
+      );
+    }
+
     const { message } =
       await parseBody(req);
 
@@ -35,22 +48,15 @@ export async function handleAI(req, res) {
       );
     }
 
-    console.log("User:", message);
-
     const intent =
       detectIntent(message);
-
-    console.log("Intent:", intent);
 
     let context = "";
 
     switch (intent) {
       case "students": {
         context =
-          await getStudentContext();
-        console.log("\n===== STUDENT CONTEXT =====");
-        console.log(context);
-        console.log("===========================\n");
+          await getStudentContext(user);
 
         break;
       }
@@ -58,25 +64,11 @@ export async function handleAI(req, res) {
         context =
           await getFacultyContext();
 
-        console.log(
-          "\n===== FACULTY CONTEXT ====="
-        );
-
-        console.log(context);
-
-        console.log(
-          "===========================\n"
-        );
-
         break;
       }
 
       case "attendance": {
-        context = await getAttendanceContext();
-
-        console.log("\n===== ATTENDANCE CONTEXT =====");
-        console.log(context);
-        console.log("==============================\n");
+        context = await getAttendanceContext(user);
 
         break;
       }
@@ -151,23 +143,7 @@ ${context}
     );
 
     if (!response.ok) {
-      const error =
-        await response.text();
-
-      console.log(
-        "\n======= GROQ ERROR ======="
-      );
-
-      console.log(
-        "Status:",
-        response.status
-      );
-
-      console.log(error);
-
-      console.log(
-        "=========================="
-      );
+      console.error("Groq API request failed:", response.status);
 
       return sendError(
         res,
@@ -184,31 +160,13 @@ ${context}
         ?.content ??
       "No response generated.";
 
-    console.log(
-      "\n======= GROQ SUCCESS ======="
-    );
-
-    console.log(reply);
-
-    console.log(
-      "============================"
-    );
-
     return send(res, 200, {
       success: true,
       reply,
     });
 
   } catch (error) {
-    console.error(
-      "\n======= SERVER ERROR ======="
-    );
-
-    console.error(error);
-
-    console.error(
-      "============================"
-    );
+    console.error("AI request failed:", error);
 
     return sendError(
       res,

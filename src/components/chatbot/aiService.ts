@@ -1,71 +1,37 @@
-const GROQ_API_URL =
-  "https://api.groq.com/openai/v1/chat/completions";
-
-const API_KEY =
-  import.meta.env.VITE_GROQ_API_KEY;
+import {
+  apiUrl,
+  getAccessToken,
+} from "@/integrations/mongodb/api";
 
 export async function askAI(
   prompt: string
 ): Promise<string> {
   try {
-    const response = await fetch(
-      GROQ_API_URL,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type":
-            "application/json",
+    const token = getAccessToken();
+    const headers = new Headers({
+      "Content-Type": "application/json",
+    });
 
-          Authorization: `Bearer ${API_KEY}`,
-        },
+    if (token) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
 
-        body: JSON.stringify({
-          model:
-            "llama-3.3-70b-versatile",
-
-          messages: [
-            {
-              role: "system",
-
-              content: `
-You are CampusIQ AI.
-
-You are an intelligent assistant for a Campus Management System.
-
-Answer professionally.
-
-Be concise.
-
-If the question is outside CampusIQ,
-answer normally.
-`,
-            },
-
-            {
-              role: "user",
-              content: prompt,
-            },
-          ],
-
-          temperature: 0.4,
-        }),
-      }
-    );
+    const response = await fetch(apiUrl("/ai"), {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ message: prompt }),
+    });
 
     if (!response.ok) {
       throw new Error(
-        "Failed to contact AI."
+        `AI request failed with status ${response.status}.`
       );
     }
 
     const data =
       await response.json();
 
-    return (
-      data.choices?.[0]?.message
-        ?.content ??
-      "No response."
-    );
+    return data.reply ?? "No response.";
   } catch (error) {
     console.error(error);
 

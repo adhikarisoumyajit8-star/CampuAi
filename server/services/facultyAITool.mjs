@@ -1,4 +1,4 @@
-import { getDb } from "../database/mongodb.mjs";
+import { getDb } from "../database/postgres.mjs";
 
 export async function getFacultyContext() {
   const db = await getDb();
@@ -20,11 +20,6 @@ export async function getFacultyContext() {
     ])
   );
 
-  console.log(
-    "Faculty Found:",
-    faculty.length
-  );
-
   if (faculty.length === 0) {
     return `
 No faculty members are currently available
@@ -43,8 +38,6 @@ ${index + 1}.
 Name : ${member.full_name}
 
 Faculty ID : ${member.faculty_id}
-
-Email : ${member.email}
 
 Department : ${
         departmentMap.get(member.department_id) ??

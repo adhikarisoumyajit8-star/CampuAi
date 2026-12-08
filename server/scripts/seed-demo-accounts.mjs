@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { getDb } from "../database/mongodb.mjs";
+import { getDb } from "../database/postgres.mjs";
 import { hashPassword } from "../utils/auth.mjs";
 
 const DEMO_PASSWORD = "CampusIQ@Demo2026";
@@ -25,6 +25,12 @@ const DEMO_ACCOUNTS = {
 };
 
 async function seedDemoAccounts() {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "Demo accounts cannot be seeded in production. Use the production admin bootstrap instead."
+    );
+  }
+
   const db = await getDb();
 
   const users = db.collection("users");

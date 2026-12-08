@@ -1,5 +1,6 @@
 import { createServer } from "node:http";
 import fs from "node:fs";
+import path from "node:path";
 import { handleAnalytics } from "./routes/analytics.mjs";
 
 import {
@@ -8,16 +9,18 @@ import {
 
 import {
   PORT,
-  MONGODB_URI,
-  DB_NAME,
+  DATABASE_URL,
+  NODE_ENV,
 } from "./config/env.mjs";
 
-import { getDb } from "./database/mongodb.mjs";
+import { pingDb } from "./database/postgres.mjs";
 
 import {
+  applyCors,
   send,
   sendError,
 } from "./utils/response.mjs";
+import { uploadDir } from "./upload.mjs";
 
 import {
   handleAuth,
@@ -48,17 +51,55 @@ import {
 ========================================= */
 
 function serveStaticFile(req, res) {
-  if (!req.url.startsWith("/uploads/")) {
+  if (req.method !== "GET" && req.method !== "HEAD") {
     return false;
   }
 
-  const filePath = "." + req.url;
+  const requestUrl = new URL(
+    req.url || "/",
+    `http://${req.headers.host || "localhost"}`
+  );
+
+  if (!requestUrl.pathname.startsWith("/uploads/")) {
+    return false;
+  }
+
+  let requestedName;
+  try {
+    requestedName = decodeURIComponent(
+      requestUrl.pathname.slice("/uploads/".length)
+    );
+  } catch {
+    return false;
+  }
+
+  const filePath = path.resolve(uploadDir, requestedName);
+  const relativePath = path.relative(uploadDir, filePath);
+
+  if (
+    !relativePath ||
+    relativePath.startsWith("..") ||
+    path.isAbsolute(relativePath)
+  ) {
+    return false;
+  }
 
   if (!fs.existsSync(filePath)) {
     return false;
   }
 
-  fs.createReadStream(filePath).pipe(res);
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Content-Disposition", "attachment");
+
+  const stream = fs.createReadStream(filePath);
+  stream.on("error", () => {
+    if (!res.headersSent) {
+      sendError(res, 404, "File not found.");
+    } else {
+      res.destroy();
+    }
+  });
+  stream.pipe(res);
 
   return true;
 }
@@ -68,7 +109,8 @@ function serveStaticFile(req, res) {
 ========================================= */
 
 const server = createServer(async (req, res) => {
-  console.log("Incoming request:", req.method, req.url);
+  applyCors(req, res);
+
   if (req.method === "OPTIONS") {
     return send(res, 204);
   }
@@ -82,7 +124,6 @@ const server = createServer(async (req, res) => {
       req.url || "/",
       `http://${req.headers.host || "localhost"}`
     );
-    console.log("Parsed pathname:", url.pathname);
 
     const pathParts = url.pathname
       .split("/")
@@ -103,22 +144,16 @@ const server = createServer(async (req, res) => {
        HEALTH
     ========================================= */
 
-    // if (url.pathname === "/api/health") {
-    //   await getDb();
+    if (url.pathname === "/api/health") {
+      await pingDb();
 
-    //   return send(res, 200, {
-    //     ok: true,
-    //     database: DB_NAME,
-    //   });
-    // }
-if (url.pathname === "/api/health") {
-  return send(res, 200, {
-    ok: true,
-    name: "CampusIQ Backend",
-    status: "Running",
-    timestamp: new Date().toISOString(),
-  });
-}
+      return send(res, 200, {
+        ok: true,
+        database: "PostgreSQL",
+        storage: "campusiq_records (JSONB)",
+        timestamp: new Date().toISOString(),
+      });
+    }
 
     /* =========================================
    ROOT ROUTE
@@ -195,7 +230,9 @@ if (pathParts[0] !== "api") {
     return sendError(
       res,
       500,
-      error.message || "Internal server error."
+      NODE_ENV === "production"
+        ? "Internal server error."
+        : error.message || "Internal server error."
     );
   }
 });
@@ -204,26 +241,14 @@ if (pathParts[0] !== "api") {
    START SERVER
 ========================================= */
 
-// server.listen(PORT, () => {
-//   console.log(
-//     `MongoDB API server listening on http://127.0.0.1:${PORT}`
-//   );
-
-//   if (!MONGODB_URI) {
-//     console.warn(
-//       "MONGODB_URI is not set. Database requests will fail until it is configured."
-//     );
-//   }
-// });
-
 server.listen(PORT, "0.0.0.0", () => {
   console.log(
-    `MongoDB API server listening on port ${PORT}`
+    `PostgreSQL API server listening on port ${PORT}`
   );
 
-  if (!MONGODB_URI) {
+  if (!DATABASE_URL) {
     console.warn(
-      "MONGODB_URI is not set. Database requests will fail until it is configured."
+      "DATABASE_URL is not set. Add your Neon PostgreSQL connection string to .env."
     );
   }
 });
