@@ -338,32 +338,6 @@ docs/screenshots/settings.png
 
 ---
 
-# 🤝 Contributing
-
-Contributions are welcome.
-
-Fork the repository.
-
-Create your feature branch.
-
-Submit a Pull Request.
-
 ---
 
-# 👨‍💻 Author
 
-**Rahul Kumar**
-
-GitHub
-
-https://github.com/Rahul-codehub
-
----
-
-# ⭐ Support
-
-If you like this project,
-
-⭐ Star this repository.
-
-It helps the project grow.
