@@ -1103,7 +1103,6 @@ import type {
 } from "@/integrations/mongodb/types";
 
 import {
-  ADMIN_EMAIL,
   DEFAULT_FORM,
 } from "../constants";
 
@@ -1499,21 +1498,6 @@ export function useAuthForm() {
       ===================================== */
 
       if (isLogin) {
-
-        if (
-          selectedRole ===
-            "admin" &&
-          form.email !==
-            ADMIN_EMAIL
-        ) {
-
-          toast.error(
-            "Only the authorized admin can login."
-          );
-
-          return;
-
-        }
 
         await signIn(
           form.email,
