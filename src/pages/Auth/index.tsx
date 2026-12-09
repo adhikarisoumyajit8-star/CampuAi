@@ -361,13 +361,13 @@ export default function AuthPage() {
     ? "Welcome back"
     : isSignup
       ? "Create your account"
-      : "Reset your password";
+      : "Password help";
 
   const description = isLogin
     ? "Sign in to continue to your campus workspace."
     : isSignup
       ? "Join your campus community on CampusIQ."
-      : "Enter your details to securely reset your password.";
+      : "Password recovery is unavailable. Contact your campus administrator.";
 
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-[#f7f9fc] text-foreground">
@@ -419,10 +419,7 @@ export default function AuthPage() {
 
               {isForgot && (
                 <ForgotPasswordForm
-                  form={form}
-                  loading={loading}
-                  updateField={updateField}
-                  captcha={captcha}
+                  onBackToLogin={() => switchMode("login")}
                 />
               )}
             </form>

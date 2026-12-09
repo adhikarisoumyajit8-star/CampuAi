@@ -1,121 +1,33 @@
-import {
-  Mail,
-  Lock,
-} from "lucide-react";
+import { ArrowLeft, ShieldAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-import AuthInput from "./AuthInput";
-import CaptchaField from "./CaptchaField";
-
-import type {
-  SignupFormData,
-} from "../types";
-
 interface ForgotPasswordFormProps {
-  form: SignupFormData;
-
-  loading: boolean;
-
-  updateField: <
-    K extends keyof SignupFormData
-  >(
-    key: K,
-    value: SignupFormData[K]
-  ) => void;
-
-  captcha: {
-    captcha: {
-      question: string;
-      answer: string;
-    };
-
-    answer: string;
-
-    setAnswer: (
-      value: string
-    ) => void;
-
-    refresh: () => void;
-  };
+  onBackToLogin: () => void;
 }
 
 export default function ForgotPasswordForm({
-  form,
-  loading,
-  updateField,
-  captcha,
+  onBackToLogin,
 }: ForgotPasswordFormProps) {
   return (
-    <div
-      className="
-        space-y-4
-        animate-in
-        fade-in-50
-        slide-in-from-bottom-4
-        duration-500
-      "
-    >
-      {/* Email */}
-
-      <AuthInput
-        label="Email Address"
-        icon={Mail}
-        value={form.email}
-        placeholder="Enter your email"
-        onChange={(value) =>
-          updateField(
-            "email",
-            value
-          )
-        }
-      />
-
-      {/* New Password */}
-
-      <AuthInput
-        label="New Password"
-        type="password"
-        icon={Lock}
-        value={form.password}
-        placeholder="Enter your new password"
-        onChange={(value) =>
-          updateField(
-            "password",
-            value
-          )
-        }
-      />
-
-      {/* Verification */}
-
-      <CaptchaField
-        captcha={
-          captcha.captcha
-        }
-        answer={
-          captcha.answer
-        }
-        setAnswer={
-          captcha.setAnswer
-        }
-        refresh={
-          captcha.refresh
-        }
-      />
-
-      {/* Reset Button */}
+    <div className="space-y-5">
+      <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+        <ShieldAlert className="mt-0.5 size-5 shrink-0" />
+        <p>
+          Self-service password recovery is unavailable. Contact your campus
+          administrator to reset your password.
+        </p>
+      </div>
 
       <Button
-        type="submit"
-        disabled={loading}
-        className="h-11 w-full rounded-xl bg-primary font-semibold text-white shadow-sm transition-all hover:bg-blue-900"
+        type="button"
+        variant="outline"
+        className="w-full"
+        onClick={onBackToLogin}
       >
-        {loading
-          ? "Resetting Password..."
-          : "Reset Password"}
+        <ArrowLeft className="mr-2 size-4" />
+        Back to sign in
       </Button>
-
     </div>
   );
 }

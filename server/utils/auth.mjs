@@ -16,6 +16,10 @@ import { promisify } from "node:util";
 
 const scrypt = promisify(scryptCallback);
 
+export function normalizeEmail(email) {
+  return String(email ?? "").trim().toLowerCase();
+}
+
 export function base64url(input) {
   return Buffer.from(input).toString("base64url");
 }

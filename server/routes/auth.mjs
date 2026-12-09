@@ -14,6 +14,7 @@ import {
   hashPassword,
   verifyPassword,
   normalizeRole,
+  normalizeEmail,
 } from "../utils/auth.mjs";
 
 import {
@@ -72,7 +73,9 @@ export async function handleAuth(req, res, pathParts) {
 
     } = await parseBody(req);
 
-    if (!email || !password) {
+    const normalizedEmail = normalizeEmail(email);
+
+    if (!normalizedEmail || typeof password !== "string" || !password) {
       return sendError(
         res,
         400,
@@ -97,7 +100,7 @@ export async function handleAuth(req, res, pathParts) {
 
       full_name: fullName,
 
-      email: String(email).toLowerCase(),
+      email: normalizedEmail,
 
       password_hash: await hashPassword(password),
 
@@ -196,10 +199,41 @@ export async function handleAuth(req, res, pathParts) {
     } = await parseBody(req);
 
     const selectedRole = normalizeRole(role);
+    const normalizedEmail = normalizeEmail(email);
+
+    if (!normalizedEmail || typeof password !== "string" || !password) {
+      return sendError(
+        res,
+        400,
+        "Email and password are required."
+      );
+    }
 
     const user = await users.findOne({
-      email: String(email || "").toLowerCase(),
+      email: normalizedEmail,
     });
+
+    if (!user) {
+      const registration = await registrationRequests.findOne({
+        email: normalizedEmail,
+      });
+
+      if (registration?.status === "pending") {
+        return sendError(
+          res,
+          403,
+          "Your registration is awaiting approval."
+        );
+      }
+
+      if (registration?.status === "rejected") {
+        return sendError(
+          res,
+          403,
+          "Your registration was rejected. Contact an administrator."
+        );
+      }
+    }
 
     if (
       process.env.NODE_ENV === "production" &&
@@ -277,50 +311,11 @@ export async function handleAuth(req, res, pathParts) {
     req.method === "POST" &&
     pathParts[2] === "forgot-password"
   ) {
-    const {
-      email,
-      password,
-    } = await parseBody(req);
-
-    if (!email || !password) {
-      return sendError(
-        res,
-        400,
-        "Email and new password are required."
-      );
-    }
-
-    if (String(password).length < 6) {
-      return sendError(
-        res,
-        400,
-        "Password must be at least 6 characters."
-      );
-    }
-
-    const result = await users.updateOne(
-      {
-        email: String(email).toLowerCase(),
-      },
-      {
-        $set: {
-          password_hash: await hashPassword(password),
-          updated_at: new Date().toISOString(),
-        },
-      }
+    return sendError(
+      res,
+      503,
+      "Password recovery is unavailable. Contact a campus administrator."
     );
-
-    if (result.matchedCount === 0) {
-      return sendError(
-        res,
-        404,
-        "No account found for this email."
-      );
-    }
-
-    return send(res, 200, {
-      ok: true,
-    });
   }
 
   /* =========================================

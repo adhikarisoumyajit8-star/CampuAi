@@ -93,7 +93,7 @@ The platform combines traditional campus management features with AI assistance,
 - Faculty Login
 - Admin Login
 - Registration Approval Workflow
-- Password Reset
+- Authenticated Password Change
 - Profile Management
 
 ---
@@ -235,6 +235,9 @@ Use these credentials only with a local development database:
 
 Production login rejects `@campusiq.demo` accounts, and the demo seeder refuses
 to run in production. Create real user accounts for a deployed environment.
+New student and faculty registrations remain pending until an administrator
+approves them. Self-service password recovery is disabled until verified email
+delivery is configured; users should contact a campus administrator.
 
 ---
 

@@ -8,12 +8,18 @@ export async function getPendingRequests() {
 
   const db = await getDb();
 
-  return db
+  const requests = await db
     .collection("registration_requests")
     .find({
       status: "pending",
     })
     .toArray();
+
+  return requests.map((request) => {
+    const safeRequest = { ...request };
+    delete safeRequest.password_hash;
+    return safeRequest;
+  });
 
 }
 /* =========================================

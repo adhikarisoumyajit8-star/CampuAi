@@ -662,6 +662,7 @@ export const authApi = {
     password: string,
     role: AppRole
   ): Promise<Session> {
+    const normalizedEmail = email.trim().toLowerCase();
 
     const {
       session,
@@ -676,7 +677,7 @@ export const authApi = {
 
           body:
             JSON.stringify({
-              email,
+              email: normalizedEmail,
               password,
               role,
             }),
@@ -697,7 +698,7 @@ export const authApi = {
      */
 
     const isDemoAccount =
-      email.endsWith(
+      normalizedEmail.endsWith(
         "@campusiq.demo"
       );
 
@@ -708,7 +709,7 @@ export const authApi = {
     if (isDemoAccount) {
       localStorage.setItem(
         "campusiq_demo_email",
-        email
+        normalizedEmail
       );
 
       localStorage.setItem(
@@ -760,30 +761,11 @@ export const authApi = {
 
         body:
           JSON.stringify(
-            payload
+            {
+              ...payload,
+              email: payload.email.trim().toLowerCase(),
+            }
           ),
-      }
-    );
-  },
-
-  async resetPassword(
-    email: string,
-    password: string
-  ) {
-
-    await request<{
-      ok: boolean;
-    }>(
-      "/auth/forgot-password",
-      {
-        method:
-          "POST",
-
-        body:
-          JSON.stringify({
-            email,
-            password,
-          }),
       }
     );
   },

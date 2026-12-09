@@ -1089,7 +1089,6 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import {
-  authApi,
   dbApi,
 } from "@/integrations/mongodb/api";
 
@@ -1328,7 +1327,7 @@ export function useAuthForm() {
         `Welcome to the ${role} CampusIQ Demo!`
       );
 
-    } catch (error: any) {
+    } catch (error: unknown) {
 
       console.error(
         "Demo login failed:",
@@ -1336,7 +1335,9 @@ export function useAuthForm() {
       );
 
       toast.error(
-        error?.message ??
+        error instanceof Error
+          ? error.message
+          :
         "Unable to enter CampusIQ Demo."
       );
 
@@ -1461,36 +1462,10 @@ export function useAuthForm() {
       ===================================== */
 
       if (isForgot) {
-
-        if (
-          !captcha.validate()
-        ) {
-
-          toast.error(
-            "Captcha is incorrect."
-          );
-
-          captcha.refresh();
-
-          return;
-
-        }
-
-        await authApi.resetPassword(
-          form.email,
-          form.password
+        toast.error(
+          "Password recovery is unavailable. Contact your campus administrator."
         );
-
-        toast.success(
-          "Password reset successfully."
-        );
-
-        switchMode(
-          "login"
-        );
-
         return;
-
       }
 
       /* =====================================
@@ -1574,10 +1549,12 @@ export function useAuthForm() {
         "login"
       );
 
-    } catch (error: any) {
+    } catch (error: unknown) {
 
       toast.error(
-        error.message ??
+        error instanceof Error
+          ? error.message
+          :
         "Authentication failed."
       );
 
