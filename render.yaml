@@ -22,5 +22,5 @@ services:
         sync: false
       - key: R2_BUCKET_NAME
         sync: false
-      - key: GROQ_API_KEY
+      - key: GEMINI_API_KEY
         sync: false

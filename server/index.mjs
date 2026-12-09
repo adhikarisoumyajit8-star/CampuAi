@@ -10,6 +10,7 @@ import {
 import {
   PORT,
   DATABASE_URL,
+  GEMINI_API_KEY,
   NODE_ENV,
 } from "./config/env.mjs";
 
@@ -151,7 +152,7 @@ const server = createServer(async (req, res) => {
         ok: true,
         database: "PostgreSQL",
         storage: "campusiq_records (JSONB)",
-        aiConfigured: Boolean(process.env.GROQ_API_KEY),
+        aiConfigured: Boolean(GEMINI_API_KEY),
         timestamp: new Date().toISOString(),
       });
     }

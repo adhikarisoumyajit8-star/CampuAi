@@ -253,10 +253,10 @@ bucket.
 3. Create a Render Web Service from `render.yaml`. Set `DATABASE_URL` to the
    Neon connection string, `CLIENT_ORIGINS` to the exact Vercel origin(s), and
    the four `R2_*` values from Cloudflare. Render generates `AUTH_SECRET`.
-   Set `GROQ_API_KEY` only if you intend to enable the AI endpoint.
+   Set `GEMINI_API_KEY` if you intend to enable the AI endpoint.
 4. Copy the Render service URL, set Vercel's `VITE_API_BASE_URL` to
    `https://<render-service>.onrender.com/api`, and redeploy the frontend.
-5. To enable the AI assistant, set `GROQ_API_KEY` in the Render service's
+5. To enable the AI assistant, set `GEMINI_API_KEY` in the Render service's
    environment. Keep it server-side; never add it to Vercel or frontend `.env`.
    Redeploy the API after changing the value.
 6. Bootstrap a real admin from the project directory using PowerShell. Set
@@ -276,9 +276,9 @@ Uploads are stored in a private R2 bucket and download URLs expire after one
 hour. Render's free service may sleep when idle; choose an always-on plan if
 the production app requires uninterrupted availability.
 
-The AI endpoint sends role-scoped campus context to Groq when `GROQ_API_KEY` is
-configured. Confirm your institution's data-sharing requirements before
-enabling it with real student data.
+The AI endpoint sends role-scoped campus context to Gemini when
+`GEMINI_API_KEY` is configured. Confirm your institution's data-sharing
+requirements before enabling it with real student data.
 
 ---
 

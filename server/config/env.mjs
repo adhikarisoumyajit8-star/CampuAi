@@ -10,6 +10,7 @@ const PORT = Number(
   4000
 );
 const DATABASE_URL = process.env.DATABASE_URL;
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const configuredAuthSecret = process.env.AUTH_SECRET;
 const AUTH_SECRET =
   configuredAuthSecret ||
@@ -111,6 +112,7 @@ export {
   NODE_ENV,
   PORT,
   DATABASE_URL,
+  GEMINI_API_KEY,
   AUTH_SECRET,
   TOKEN_TTL_SECONDS,
   CLIENT_ORIGINS,

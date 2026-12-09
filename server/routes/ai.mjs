@@ -9,9 +9,10 @@ import { getStudentContext } from "../services/studentAITool.mjs";
 import { getFacultyContext } from "../services/facultyAITool.mjs";
 import { getAttendanceContext } from "../services/attendanceAITool.mjs";
 import { getAuthUser } from "../middleware/authMiddleware.mjs";
+import { GEMINI_API_KEY } from "../config/env.mjs";
 
-const GROQ_API_URL =
-  "https://api.groq.com/openai/v1/chat/completions";
+const GEMINI_API_URL =
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent";
 
 export async function handleAI(req, res) {
   if (req.method !== "POST") {
@@ -29,11 +30,11 @@ export async function handleAI(req, res) {
       return sendError(res, 401, "Authentication required.");
     }
 
-    if (!process.env.GROQ_API_KEY) {
+    if (!GEMINI_API_KEY) {
       return sendError(
         res,
         503,
-        "AI is not configured for this service."
+        "AI is not configured. Add GEMINI_API_KEY to the server environment."
       );
     }
 
@@ -88,29 +89,19 @@ export async function handleAI(req, res) {
     }
 
     const response = await fetch(
-      GROQ_API_URL,
+      GEMINI_API_URL,
       {
         method: "POST",
 
         headers: {
-          Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
-          "Content-Type":
-            "application/json",
+          "x-goog-api-key": GEMINI_API_KEY,
+          "Content-Type": "application/json",
         },
 
         body: JSON.stringify({
-          model:
-            "openai/gpt-oss-120b",
-
-          temperature: 0.4,
-
-          max_tokens: 1024,
-
-          messages: [
-            {
-              role: "system",
-
-              content: `
+          systemInstruction: {
+            parts: [{
+              text: `
 You are CampusIQ AI.
 
 CampusIQ is an AI-powered Campus Management System.
@@ -130,35 +121,49 @@ Campus Data:
 
 ${context}
 `,
-            },
-
-            {
-              role: "user",
-
-              content: message,
-            },
-          ],
+            }],
+          },
+          contents: [{
+            role: "user",
+            parts: [{ text: message }],
+          }],
+          generationConfig: {
+            maxOutputTokens: 1024,
+          },
         }),
       }
     );
 
     if (!response.ok) {
-      console.error("Groq API request failed:", response.status);
+      console.error("Gemini API request failed:", response.status);
 
       return sendError(
         res,
-        response.status,
-        "Groq API request failed."
+        502,
+        "Gemini API request failed. Check the API key and quota."
       );
     }
 
     const data =
       await response.json();
 
-    const reply =
-      data.choices?.[0]?.message
-        ?.content ??
-      "No response generated.";
+    const responseParts = data.candidates?.[0]?.content?.parts;
+    const reply = Array.isArray(responseParts)
+      ? responseParts
+        .flatMap((part) =>
+          typeof part?.text === "string" ? [part.text] : []
+        )
+        .join("")
+        .trim()
+      : "";
+
+    if (!reply) {
+      return sendError(
+        res,
+        502,
+        "Gemini did not return a text response. Please try again."
+      );
+    }
 
     return send(res, 200, {
       success: true,
