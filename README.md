@@ -187,7 +187,7 @@ CampusIQ
 Clone the repository
 
 ```bash
-git clone https://github.com/Rahul-codehub/CampusIQ-AI-Campus-Management.git
+git clone https://github.com/adhikarisoumyajit8-star/CampuAi.git
 ```
 
 Go into the project
