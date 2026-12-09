@@ -71,33 +71,16 @@ export default function AuthTabs({
 }: AuthTabsProps) {
   return (
     <div
-      className="
-        flex
-        rounded-2xl
-        border
-        border-white/10
-        bg-white/10
-        p-1
-        backdrop-blur-xl
-        mb-8
-      "
+      className="mb-5 grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100/80 p-1"
     >
       <Button
         type="button"
         onClick={() => switchMode("login")}
-        className={`
-          flex-1
-          h-12
-          rounded-xl
-          font-semibold
-          transition-all
-          duration-300
-          ${
-            isLogin
-              ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg"
-              : "bg-transparent text-slate-300 hover:bg-white/10"
-          }
-        `}
+        className={`h-10 rounded-lg text-sm font-semibold transition-all ${
+          isLogin
+            ? "bg-white text-primary shadow-sm"
+            : "bg-transparent text-slate-500 hover:bg-white/70 hover:text-primary"
+        }`}
       >
         Login
       </Button>
@@ -106,19 +89,11 @@ export default function AuthTabs({
         type="button"
         disabled={selectedRole === "admin"}
         onClick={() => switchMode("signup")}
-        className={`
-          flex-1
-          h-12
-          rounded-xl
-          font-semibold
-          transition-all
-          duration-300
-          ${
-            isSignup
-              ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg"
-              : "bg-transparent text-slate-300 hover:bg-white/10"
-          }
-        `}
+        className={`h-10 rounded-lg text-sm font-semibold transition-all ${
+          isSignup
+            ? "bg-white text-primary shadow-sm"
+            : "bg-transparent text-slate-500 hover:bg-white/70 hover:text-primary"
+        }`}
       >
         Register
       </Button>

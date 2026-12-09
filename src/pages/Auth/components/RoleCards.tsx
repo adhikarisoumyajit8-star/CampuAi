@@ -17,19 +17,19 @@ const roles = [
     id: "student",
     title: "Student",
     icon: GraduationCap,
-    color: "text-blue-500",
+    color: "bg-blue-50 text-blue-700",
   },
   {
     id: "faculty",
     title: "Faculty",
     icon: Briefcase,
-    color: "text-emerald-500",
+    color: "bg-sky-50 text-sky-700",
   },
   {
     id: "admin",
     title: "Admin",
     icon: ShieldCheck,
-    color: "text-violet-500",
+    color: "bg-amber-50 text-amber-700",
   },
 ] as const;
 
@@ -39,7 +39,7 @@ export default function RoleCards({
   disableAdminSignup,
 }: Props) {
   return (
-    <div className="grid grid-cols-3 gap-4">
+    <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
 
       {roles.map((role) => {
 
@@ -61,41 +61,17 @@ export default function RoleCards({
             onClick={() =>
               onChange(role.id)
             }
-            className={`
-              rounded-2xl
-              border
-              p-5
-              transition-all
-              duration-300
-
-              ${
-                active
-                  ? "border-blue-500 bg-blue-500/10 shadow-lg scale-105"
-                  : "border-slate-300 hover:border-blue-300 hover:-translate-y-1"
-              }
-
-              ${
-                disabled
-                  ? "opacity-40 cursor-not-allowed"
-                  : ""
-              }
-            `}
+            aria-pressed={active}
+            className={`rounded-xl border px-2 py-3 transition-all sm:px-3 ${
+              active
+                ? "border-blue-200 bg-blue-50/80 shadow-sm ring-1 ring-blue-100"
+                : "border-slate-200 bg-white hover:border-blue-200 hover:bg-slate-50"
+            } ${disabled ? "cursor-not-allowed opacity-40" : ""}`}
           >
-
-            <Icon
-              className={`
-                h-8
-                w-8
-                mx-auto
-                mb-3
-                ${role.color}
-              `}
-            />
-
-            <p className="font-semibold">
-              {role.title}
-            </p>
-
+            <span className={`mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-lg ${role.color}`}>
+              <Icon className="h-[18px] w-[18px]" />
+            </span>
+            <p className="text-xs font-semibold text-slate-700 sm:text-sm">{role.title}</p>
           </button>
 
         );

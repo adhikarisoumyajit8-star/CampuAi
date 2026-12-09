@@ -2,47 +2,12 @@ export default function BackgroundBlobs() {
   return (
     <>
       <div
-        className="
-          absolute
-          -top-40
-          -left-40
-          h-96
-          w-96
-          rounded-full
-          bg-indigo-400/30
-          blur-3xl
-          animate-pulse
-        "
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-36 -top-40 h-[28rem] w-[28rem] rounded-full bg-blue-100/70 blur-3xl"
       />
-
       <div
-        className="
-          absolute
-          bottom-0
-          right-0
-          h-[420px]
-          w-[420px]
-          rounded-full
-          bg-cyan-300/20
-          blur-3xl
-          animate-pulse
-        "
-      />
-
-      <div
-        className="
-          absolute
-          top-1/2
-          left-1/2
-          h-72
-          w-72
-          -translate-x-1/2
-          -translate-y-1/2
-          rounded-full
-          bg-purple-400/20
-          blur-3xl
-          animate-pulse
-        "
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-40 -right-36 h-[30rem] w-[30rem] rounded-full bg-amber-50 blur-3xl"
       />
     </>
   );

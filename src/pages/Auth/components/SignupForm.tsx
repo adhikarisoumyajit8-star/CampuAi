@@ -381,26 +381,7 @@ export default function SignupForm({
     <Button
       type="submit"
       disabled={loading}
-      className="
-        mt-2
-        h-14
-        w-full
-        rounded-2xl
-        bg-gradient-to-r
-        from-blue-600
-        via-indigo-500
-        to-cyan-500
-        text-base
-        font-semibold
-        text-white
-        shadow-[0_12px_35px_rgba(37,99,235,0.45)]
-        transition-all
-        duration-300
-        hover:-translate-y-1
-        hover:scale-[1.02]
-        hover:shadow-[0_18px_45px_rgba(37,99,235,0.60)]
-        active:scale-[0.98]
-      "
+      className="mt-2 h-11 w-full rounded-xl bg-primary text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-900"
     >
       {loading ? "Creating Account..." : "Create Account"}
     </Button>

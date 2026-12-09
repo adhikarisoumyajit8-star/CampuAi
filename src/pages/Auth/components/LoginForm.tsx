@@ -1285,13 +1285,11 @@ export default function LoginForm({
           className="
             text-sm
             font-medium
-            text-cyan-300
-            transition-all
-            duration-300
-            hover:text-white
+            text-blue-700
+            transition-colors
+            hover:text-primary
             hover:underline
             hover:underline-offset-4
-            hover:scale-105
           "
         >
           Forgot Password?
@@ -1304,23 +1302,20 @@ export default function LoginForm({
         disabled={loading}
         className="
           mt-2
-          h-14
+          h-12
           w-full
-          rounded-2xl
-          bg-gradient-to-r
-          from-blue-600
-          via-indigo-500
-          to-cyan-500
-          text-base
+          rounded-xl
+          bg-primary
+          text-sm
           font-semibold
           text-white
-          shadow-[0_12px_35px_rgba(37,99,235,0.45)]
+          shadow-[0_8px_20px_rgba(27,48,82,0.16)]
           transition-all
-          duration-300
-          hover:-translate-y-1
-          hover:scale-[1.02]
-          hover:shadow-[0_18px_45px_rgba(37,99,235,0.60)]
-          active:scale-[0.98]
+          duration-200
+          hover:-translate-y-0.5
+          hover:bg-blue-900
+          hover:shadow-[0_12px_24px_rgba(27,48,82,0.2)]
+          active:translate-y-0
         "
       >
         {loading ? (
@@ -1336,11 +1331,11 @@ export default function LoginForm({
       {/* Demo Divider */}
       <div className="relative py-2">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-white/20" />
+          <div className="w-full border-t border-slate-200" />
         </div>
 
         <div className="relative flex justify-center">
-          <span className="bg-transparent px-4 text-xs font-medium uppercase tracking-wider text-white/50">
+          <span className="bg-white px-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
             or explore
           </span>
         </div>
@@ -1354,24 +1349,20 @@ export default function LoginForm({
         disabled={loading}
         className="
           group
-          h-14
+          h-11
           w-full
-          rounded-2xl
-          border
-          border-cyan-300/30
-          bg-white/5
-          text-base
+          rounded-xl
+          border-slate-200
+          bg-white
+          text-sm
           font-semibold
-          text-cyan-100
-          backdrop-blur-md
+          text-primary
           transition-all
-          duration-300
-          hover:-translate-y-1
-          hover:border-cyan-300/60
-          hover:bg-cyan-400/10
-          hover:text-white
-          hover:shadow-[0_12px_35px_rgba(34,211,238,0.18)]
-          active:scale-[0.98]
+          duration-200
+          hover:-translate-y-0.5
+          hover:border-blue-200
+          hover:bg-blue-50
+          hover:text-blue-800
         "
       >
         <Rocket
@@ -1401,7 +1392,7 @@ export default function LoginForm({
             flex
             items-center
             justify-center
-            bg-black/70
+            bg-slate-950/35
             px-4
             backdrop-blur-sm
           "
@@ -1413,12 +1404,11 @@ export default function LoginForm({
               max-w-lg
               rounded-3xl
               border
-              border-white/20
-              bg-slate-950/95
+              border-slate-200
+              bg-white
               p-7
-              text-white
-              shadow-[0_25px_100px_rgba(0,0,0,0.55)]
-              backdrop-blur-2xl
+              text-slate-800
+              shadow-[0_25px_100px_rgba(17,34,60,0.22)]
             "
             onClick={(event) =>
               event.stopPropagation()
@@ -1438,8 +1428,8 @@ export default function LoginForm({
                     items-center
                     justify-center
                     rounded-2xl
-                    bg-cyan-400/10
-                    text-cyan-300
+                    bg-amber-50
+                    text-amber-700
                   "
                 >
                   <Rocket
@@ -1452,14 +1442,14 @@ export default function LoginForm({
                     Explore CampusIQ
                   </h2>
 
-                  <p className="text-sm text-white/50">
+                  <p className="text-sm text-slate-500">
                     Demo Mode
                   </p>
                 </div>
 
               </div>
 
-              <p className="text-sm leading-6 text-white/60">
+              <p className="text-sm leading-6 text-slate-600">
                 Choose a role to explore CampusIQ
                 from that user's perspective.
               </p>
@@ -1493,15 +1483,15 @@ export default function LoginForm({
                         gap-4
                         rounded-2xl
                         border
-                        border-white/10
-                        bg-white/5
+                        border-slate-200
+                        bg-white
                         p-4
                         text-left
                         transition-all
                         duration-300
                         hover:-translate-y-0.5
-                        hover:border-cyan-300/40
-                        hover:bg-cyan-400/10
+                        hover:border-blue-200
+                        hover:bg-blue-50/60
                       "
                     >
 
@@ -1514,10 +1504,10 @@ export default function LoginForm({
                           items-center
                           justify-center
                           rounded-xl
-                          bg-indigo-500/15
-                          text-cyan-300
+                          bg-blue-50
+                          text-primary
                           transition-all
-                          group-hover:bg-cyan-400/15
+                          group-hover:bg-blue-100
                         "
                       >
                         <Icon
@@ -1530,7 +1520,7 @@ export default function LoginForm({
                           {title}
                         </div>
 
-                        <div className="mt-1 text-xs text-white/50">
+                        <div className="mt-1 text-xs text-slate-500">
                           {description}
                         </div>
                       </div>
@@ -1560,9 +1550,9 @@ export default function LoginForm({
                       items-center
                       gap-2
                       text-sm
-                      text-cyan-300
+                      text-blue-700
                       transition-colors
-                      hover:text-white
+                      hover:text-primary
                     "
                   >
                     <ArrowLeft
@@ -1575,12 +1565,12 @@ export default function LoginForm({
                     className="
                       rounded-2xl
                       border
-                      border-cyan-300/20
-                      bg-cyan-400/5
+                      border-blue-100
+                      bg-blue-50
                       p-4
                     "
                   >
-                    <p className="text-xs uppercase tracking-wider text-cyan-300/70">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
                       Selected Demo
                     </p>
 
@@ -1599,7 +1589,7 @@ export default function LoginForm({
 
                     {/* Demo Email */}
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-white/80">
+                      <label className="mb-2 block text-sm font-medium text-slate-700">
                         Demo Email
                       </label>
 
@@ -1618,16 +1608,18 @@ export default function LoginForm({
                           w-full
                           rounded-xl
                           border
-                          border-white/10
-                          bg-white/5
+                          border-slate-200
+                          bg-white
                           px-4
                           text-sm
-                          text-white
+                          text-slate-800
                           outline-none
                           transition
-                          placeholder:text-white/30
-                          focus:border-cyan-300/50
-                          focus:bg-white/10
+                          placeholder:text-slate-400
+                          focus:border-blue-400
+                          focus:bg-blue-50/30
+                          focus:ring-2
+                          focus:ring-blue-100
                         "
                         placeholder="Enter demo email"
                       />
@@ -1635,7 +1627,7 @@ export default function LoginForm({
 
                     {/* Demo Password */}
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-white/80">
+                      <label className="mb-2 block text-sm font-medium text-slate-700">
                         Demo Password
                       </label>
 
@@ -1660,17 +1652,19 @@ export default function LoginForm({
                             w-full
                             rounded-xl
                             border
-                            border-white/10
-                            bg-white/5
+                            border-slate-200
+                            bg-white
                             px-4
                             pr-12
                             text-sm
-                            text-white
+                            text-slate-800
                             outline-none
                             transition
-                            placeholder:text-white/30
-                            focus:border-cyan-300/50
-                            focus:bg-white/10
+                            placeholder:text-slate-400
+                            focus:border-blue-400
+                            focus:bg-blue-50/30
+                            focus:ring-2
+                            focus:ring-blue-100
                           "
                           placeholder="Enter demo password"
                         />
@@ -1694,14 +1688,14 @@ export default function LoginForm({
                             items-center
                             justify-center
                             rounded-lg
-                            text-white/50
+                            text-slate-400
                             transition-all
                             duration-200
-                            hover:bg-white/10
-                            hover:text-cyan-300
+                            hover:bg-blue-50
+                            hover:text-primary
                             focus:outline-none
                             focus:ring-2
-                            focus:ring-cyan-400/40
+                            focus:ring-blue-200
                           "
                           aria-label={
                             showDemoPassword
@@ -1732,22 +1726,18 @@ export default function LoginForm({
                       handleDemoLogin
                     }
                     className="
-                      h-13
+                      h-12
                       w-full
-                      rounded-2xl
-                      bg-gradient-to-r
-                      from-blue-600
-                      via-indigo-500
-                      to-cyan-500
-                      text-base
+                      rounded-xl
+                      bg-primary
+                      text-sm
                       font-semibold
                       text-white
-                      shadow-[0_12px_35px_rgba(37,99,235,0.35)]
+                      shadow-sm
                       transition-all
-                      duration-300
-                      hover:-translate-y-1
-                      hover:shadow-[0_18px_45px_rgba(37,99,235,0.5)]
-                      active:scale-[0.98]
+                      duration-200
+                      hover:-translate-y-0.5
+                      hover:bg-blue-900
                     "
                   >
                     {loading ? (
@@ -1763,7 +1753,7 @@ export default function LoginForm({
                     )}
                   </Button>
 
-                  <p className="text-center text-xs leading-5 text-white/40">
+                  <p className="text-center text-xs leading-5 text-slate-500">
                     Demo accounts use sample CampusIQ
                     data in read-only mode; changes are disabled.
                   </p>
@@ -1780,9 +1770,9 @@ export default function LoginForm({
                 w-full
                 text-center
                 text-xs
-                text-white/40
+                text-slate-500
                 transition-colors
-                hover:text-white/70
+                hover:text-slate-800
               "
             >
               Cancel

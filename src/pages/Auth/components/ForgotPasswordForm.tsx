@@ -49,7 +49,7 @@ export default function ForgotPasswordForm({
   return (
     <div
       className="
-        space-y-6
+        space-y-4
         animate-in
         fade-in-50
         slide-in-from-bottom-4
@@ -109,21 +109,7 @@ export default function ForgotPasswordForm({
       <Button
         type="submit"
         disabled={loading}
-        className="
-          h-12
-          w-full
-          rounded-xl
-          bg-gradient-to-r
-          from-blue-600
-          to-cyan-500
-          text-white
-          shadow-xl
-          transition-all
-          duration-300
-          hover:scale-[1.02]
-          hover:from-blue-500
-          hover:to-cyan-400
-        "
+        className="h-11 w-full rounded-xl bg-primary font-semibold text-white shadow-sm transition-all hover:bg-blue-900"
       >
         {loading
           ? "Resetting Password..."

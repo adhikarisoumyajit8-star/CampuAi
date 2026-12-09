@@ -80,7 +80,7 @@ export default function FacultyFields({
 
       <div className="space-y-2">
 
-        <Label className="flex items-center gap-2 text-slate-200">
+        <Label className="flex items-center gap-2 text-slate-700">
 
           <Building2 className="h-4 w-4" />
 
@@ -99,14 +99,7 @@ export default function FacultyFields({
         >
 
           <SelectTrigger
-            className="
-              h-12
-              rounded-xl
-              border-white/20
-              bg-white/10
-              text-white
-              backdrop-blur-md
-            "
+            className="h-11 rounded-xl border-slate-200 bg-white text-slate-800"
           >
 
             <SelectValue placeholder="Select Department" />
@@ -114,11 +107,7 @@ export default function FacultyFields({
           </SelectTrigger>
 
           <SelectContent
-            className="
-              bg-slate-900
-              border-slate-700
-              text-white
-            "
+            className="border-slate-200 bg-white text-slate-800"
           >
 
             {departments.map(
