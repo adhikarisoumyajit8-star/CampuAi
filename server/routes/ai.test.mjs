@@ -88,7 +88,7 @@ describe("AI route", () => {
     });
   });
 
-  it("reports Gemini provider failures without returning a successful response", async () => {
+  it("reports Gemini quota failures without returning a successful response", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: false,
       status: 429,
@@ -99,7 +99,22 @@ describe("AI route", () => {
 
     expect(response.status).toBe(502);
     expect(JSON.parse(response.body)).toEqual({
-      error: "Gemini API request failed. Check the API key and quota.",
+      error: "Gemini quota or rate limit reached. Check your Google AI Studio quota and billing.",
+    });
+  });
+
+  it("identifies rejected Gemini credentials", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: false,
+      status: 401,
+    }));
+    const response = makeResponse();
+
+    await handleAI(makeRequest("Hello"), response);
+
+    expect(response.status).toBe(502);
+    expect(JSON.parse(response.body)).toEqual({
+      error: "Gemini rejected the API key or its restrictions. Verify the key and Gemini API access.",
     });
   });
 });

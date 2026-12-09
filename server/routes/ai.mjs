@@ -137,10 +137,24 @@ ${context}
     if (!response.ok) {
       console.error("Gemini API request failed:", response.status);
 
+      let errorMessage =
+        "Gemini API request failed. Check the server logs for details.";
+
+      if (response.status === 401 || response.status === 403) {
+        errorMessage =
+          "Gemini rejected the API key or its restrictions. Verify the key and Gemini API access.";
+      } else if (response.status === 404) {
+        errorMessage =
+          "The configured Gemini model is unavailable for this API key.";
+      } else if (response.status === 429) {
+        errorMessage =
+          "Gemini quota or rate limit reached. Check your Google AI Studio quota and billing.";
+      }
+
       return sendError(
         res,
         502,
-        "Gemini API request failed. Check the API key and quota."
+        errorMessage
       );
     }
 
