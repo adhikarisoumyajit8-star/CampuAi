@@ -193,7 +193,7 @@ git clone https://github.com/adhikarisoumyajit8-star/CampuAi.git
 Go into the project
 
 ```bash
-cd CampusIQ-AI-Campus-Management
+cd CampuAi
 ```
 
 Install dependencies
@@ -219,7 +219,11 @@ npm run seed:demo
 npm run dev
 ```
 
-Open [http://localhost:8080](http://localhost:8080). Demo accounts are:
+Open [http://localhost:8080](http://localhost:8080).
+
+### Local demo accounts
+
+Use these credentials only with a local development database:
 
 | Role | Email |
 | --- | --- |
@@ -227,9 +231,10 @@ Open [http://localhost:8080](http://localhost:8080). Demo accounts are:
 | Faculty | `demo.faculty@campusiq.demo` |
 | Admin | `demo.admin@campusiq.demo` |
 
-All demo accounts use `CampusIQ@Demo2026`. These accounts are for local
-development only; production login rejects `@campusiq.demo` accounts and the
-demo seeder refuses to run in production.
+**Password for all three accounts:** `CampusIQ@Demo2026`
+
+Production login rejects `@campusiq.demo` accounts, and the demo seeder refuses
+to run in production. Create real user accounts for a deployed environment.
 
 ---
 
