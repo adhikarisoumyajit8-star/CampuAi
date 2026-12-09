@@ -8,6 +8,7 @@ import { detectIntent } from "../utils/aiIntent.mjs";
 import { getStudentContext } from "../services/studentAITool.mjs";
 import { getFacultyContext } from "../services/facultyAITool.mjs";
 import { getAttendanceContext } from "../services/attendanceAITool.mjs";
+import { getNoticeContext } from "../services/noticeAITool.mjs";
 import { getAuthUser } from "../middleware/authMiddleware.mjs";
 import { GEMINI_API_KEY } from "../config/env.mjs";
 
@@ -75,10 +76,10 @@ export async function handleAI(req, res) {
         break;
       }
 
-      case "notice":
-        context =
-          "Notice tool coming soon.";
+      case "notice": {
+        context = await getNoticeContext();
         break;
+      }
 
       case "event":
         context =
@@ -118,6 +119,10 @@ use ONLY that data.
 
 If no campus data is available,
 answer normally.
+
+The Notice Board is available from the app's left sidebar at /notices.
+For notice questions, use the published notice data below. Never say the
+notice feature is coming soon.
 
 Campus Data:
 

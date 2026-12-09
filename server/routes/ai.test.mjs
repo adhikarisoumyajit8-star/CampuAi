@@ -4,8 +4,16 @@ const { getAuthUserMock } = vi.hoisted(() => ({
   getAuthUserMock: vi.fn(),
 }));
 
+const { getNoticeContextMock } = vi.hoisted(() => ({
+  getNoticeContextMock: vi.fn(),
+}));
+
 vi.mock("../middleware/authMiddleware.mjs", () => ({
   getAuthUser: getAuthUserMock,
+}));
+
+vi.mock("../services/noticeAITool.mjs", () => ({
+  getNoticeContext: getNoticeContextMock,
 }));
 
 vi.mock("../config/env.mjs", () => ({
@@ -42,6 +50,9 @@ describe("AI route", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     getAuthUserMock.mockResolvedValue({ id: "student-1" });
+    getNoticeContextMock.mockResolvedValue(
+      "Published Campus Notices\n\n1. Exam schedule"
+    );
   });
 
   it("sends authenticated prompts to Gemini and joins response text parts", async () => {
@@ -133,5 +144,37 @@ describe("AI route", () => {
     expect(JSON.parse(response.body)).toEqual({
       error: "Gemini took too long to respond. Please try again.",
     });
+  });
+
+  it("provides published notice data to Gemini instead of a placeholder", async () => {
+    const fetchMock = vi.fn().mockImplementation(
+      async (_url, options) => {
+        const request = JSON.parse(options.body);
+        expect(request.systemInstruction.parts[0].text).toMatch(
+          /Never say the\s+notice feature is coming soon\./
+        );
+        expect(request.systemInstruction.parts[0].text).toContain(
+          "1. Exam schedule"
+        );
+
+        return {
+          ok: true,
+          async json() {
+            return {
+              candidates: [{
+                content: { parts: [{ text: "Open Notice Board." }] },
+              }],
+            };
+          },
+        };
+      }
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const response = makeResponse();
+
+    await handleAI(makeRequest("Where is the notice board?"), response);
+
+    expect(getNoticeContextMock).toHaveBeenCalledOnce();
+    expect(response.status).toBe(200);
   });
 });
