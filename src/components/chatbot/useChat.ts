@@ -40,23 +40,30 @@ export function useChat() {
         body: JSON.stringify({ message: text }),
       });
 
+      const data = await response.json().catch(() => null);
+
       if (!response.ok) {
-        throw new Error(
-          `AI request failed with status ${response.status}`
-        );
+        const message =
+          data && typeof data.error === "string"
+            ? data.error
+            : `AI request failed with status ${response.status}.`;
+
+        throw new Error(message);
       }
 
-      const data = await response.json();
+      if (!data || typeof data.reply !== "string" || !data.reply.trim()) {
+        throw new Error("CampusIQ AI returned an empty response.");
+      }
 
       const aiMessage: ChatMessage = {
         id: uuid(),
         role: "assistant",
-        content: data.reply ?? "No response received.",
+        content: data.reply,
         timestamp: new Date().toISOString(),
       };
 
       setMessages((prev) => [...prev, aiMessage]);
-    } catch (error) {
+    } catch (error: unknown) {
       console.error("CampusIQ AI error:", error);
 
       setMessages((prev) => [
@@ -64,7 +71,10 @@ export function useChat() {
         {
           id: uuid(),
           role: "assistant",
-          content: "Unable to connect to CampusIQ AI.",
+          content:
+            error instanceof Error
+              ? error.message
+              : "Unable to connect to CampusIQ AI.",
           timestamp: new Date().toISOString(),
         },
       ]);

@@ -256,11 +256,14 @@ bucket.
    Set `GROQ_API_KEY` only if you intend to enable the AI endpoint.
 4. Copy the Render service URL, set Vercel's `VITE_API_BASE_URL` to
    `https://<render-service>.onrender.com/api`, and redeploy the frontend.
-5. Bootstrap a real admin from the project directory using PowerShell. Set
+5. To enable the AI assistant, set `GROQ_API_KEY` in the Render service's
+   environment. Keep it server-side; never add it to Vercel or frontend `.env`.
+   Redeploy the API after changing the value.
+6. Bootstrap a real admin from the project directory using PowerShell. Set
    `ADMIN_EMAIL`, `ADMIN_PASSWORD` (at least 12 characters), and optionally
    `ADMIN_NAME` in the shell, run `npm run seed:admin`, then remove those
    temporary environment variables.
-6. Confirm the Render health endpoint at
+7. Confirm the Render health endpoint at
    `https://<render-service>.onrender.com/api/health`.
 
 Do not run `npm run seed:demo` against the production database. The database
