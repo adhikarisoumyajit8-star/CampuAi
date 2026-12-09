@@ -10,6 +10,7 @@ import {
 export function useChat() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isTyping, setIsTyping] = useState(false);
+  const requestTimeoutMs = 60_000;
 
   const sendMessage = async (text: string) => {
     if (!text.trim()) return;
@@ -23,6 +24,12 @@ export function useChat() {
 
     setMessages((prev) => [...prev, userMessage]);
     setIsTyping(true);
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(
+      () => controller.abort(),
+      requestTimeoutMs
+    );
 
     try {
       const token = getAccessToken();
@@ -38,6 +45,7 @@ export function useChat() {
         method: "POST",
         headers,
         body: JSON.stringify({ message: text }),
+        signal: controller.signal,
       });
 
       const data = await response.json().catch(() => null);
@@ -66,19 +74,23 @@ export function useChat() {
     } catch (error: unknown) {
       console.error("CampusIQ AI error:", error);
 
+      const errorMessage = controller.signal.aborted
+        ? "CampusIQ AI took too long to respond. Please try again."
+        : error instanceof Error
+          ? error.message
+          : "Unable to connect to CampusIQ AI.";
+
       setMessages((prev) => [
         ...prev,
         {
           id: uuid(),
           role: "assistant",
-          content:
-            error instanceof Error
-              ? error.message
-              : "Unable to connect to CampusIQ AI.",
+          content: errorMessage,
           timestamp: new Date().toISOString(),
         },
       ]);
     } finally {
+      clearTimeout(timeoutId);
       setIsTyping(false);
     }
   };

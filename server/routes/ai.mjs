@@ -13,6 +13,7 @@ import { GEMINI_API_KEY } from "../config/env.mjs";
 
 const GEMINI_API_URL =
   "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent";
+const GEMINI_REQUEST_TIMEOUT_MS = 30_000;
 
 export async function handleAI(req, res) {
   if (req.method !== "POST") {
@@ -97,6 +98,7 @@ export async function handleAI(req, res) {
           "x-goog-api-key": GEMINI_API_KEY,
           "Content-Type": "application/json",
         },
+        signal: AbortSignal.timeout(GEMINI_REQUEST_TIMEOUT_MS),
 
         body: JSON.stringify({
           systemInstruction: {
@@ -186,6 +188,19 @@ ${context}
 
   } catch (error) {
     console.error("AI request failed:", error);
+
+    const errorName =
+      typeof error === "object" && error !== null && "name" in error
+        ? error.name
+        : undefined;
+
+    if (errorName === "TimeoutError") {
+      return sendError(
+        res,
+        504,
+        "Gemini took too long to respond. Please try again."
+      );
+    }
 
     return sendError(
       res,

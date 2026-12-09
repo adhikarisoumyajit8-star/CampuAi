@@ -117,4 +117,21 @@ describe("AI route", () => {
       error: "Gemini rejected the API key or its restrictions. Verify the key and Gemini API access.",
     });
   });
+
+  it("returns a timeout error if Gemini does not respond in time", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(
+        new DOMException("Request timed out", "TimeoutError")
+      )
+    );
+    const response = makeResponse();
+
+    await handleAI(makeRequest("Hello"), response);
+
+    expect(response.status).toBe(504);
+    expect(JSON.parse(response.body)).toEqual({
+      error: "Gemini took too long to respond. Please try again.",
+    });
+  });
 });
